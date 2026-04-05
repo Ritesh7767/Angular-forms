@@ -1,0 +1,11 @@
+<input type="text" #taskInput>
+<button (click)="taskService.addTask(taskInput.value)" >Add</button>
+
+<ul>
+    @for(item of taskService.getTask(); let i = $index; track item){
+        <li>{{item}}</li>
+    } @empty {
+        <h3>No task found</h3>
+    }
+</ul>
+

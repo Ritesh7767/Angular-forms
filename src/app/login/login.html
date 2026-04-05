@@ -1,0 +1,41 @@
+<h1>Welcome back, dear user</h1>
+
+<form [formGroup]="form" (ngSubmit)="handleSubmit()">
+    <input class="border border-black p-2" formControlName="username" type="text">
+    @if (form.get("username")?.errors?.["required"] && form.touched) {
+    <span>
+        Username is required
+    </span>
+    }
+    @else if (form.get("username")?.errors?.["minLength"]) {
+    <span>
+
+        Username is too short
+    </span>
+    }
+
+    <input type="email" formControlName="password" class="border border-black p-2">
+    @if (form.get("email")?.errors?.["required"] && form.get("email")?.touched){
+    <span>Email is required</span>
+    }
+    @else if (form.get("email")?.errors?.['email'] && form.get("email")?.touched){
+    <span>Email is invalid</span>
+    }
+    
+    <input class="border border-black p-2" formControlName="password" type="text">
+    @if (form.get("email")?.errors?.["required"] && form.touched){
+    <span>Password is required</span>
+    }
+    @else if (form.get("email")?.errors?.['email'] && form.touched){
+    <span>Password is too short</span>
+    }
+
+    <button type="submit">Submit</button>
+</form>
+
+<span>
+    <pre>{{form.value | json}}</pre>
+    <pre>{{form.status}}</pre>
+    <pre>Touched :- {{form.touched}}</pre>
+    <pre>Dirty: {{form.dirty}}</pre>
+</span>
